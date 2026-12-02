@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ghabriel Rodrigues's engineering portfolio. AI product adoption at Gupy and AI evaluation, moderation and reliability at Varsity Tutors.">
+  <title>Ghabriel Rodrigues · Engineering portfolio</title>
+  <style>
+    :root {
+      --paper: #f8f6f0;
+      --white: #fffefb;
+      --ink: #242720;
+      --muted: #525a4e;
+      --line: #cbcfc2;
+      --accent: #244b39;
+      --accent-hover: #18382a;
+      --accent-surface: #e7eee4;
+      --chart-track: #cbd8ca;
+      --chart-baseline: #56715f;
+      --rust: #854033;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.6 var(--sans); }
+    h1, h2, h3, p, figure, dl, dd { margin: 0; }
+    h1, h2, h3 { line-height: 1.1; text-wrap: balance; }
+    p { text-wrap: pretty; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    [id] { scroll-margin-top: 1rem; }
+    .wrap { width: min(calc(100% - 3rem), 75rem); margin-inline: auto; }
+    .skip { position: absolute; left: 1rem; top: 1rem; padding: .75rem 1rem; z-index: 1; border-radius: 2rem; background: var(--white); transform: translateY(-200%); }
+    .skip:focus { transform: none; }
+    .site-header .wrap, .footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: .4rem 1.5rem; flex-wrap: wrap; }
+    .site-nav a, .brand, .contact-links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+    .contact-links a { color: var(--accent); font-weight: 650; }
+    .site-nav a:hover, .contact-links a:hover { box-shadow: inset 0 0 0 1px var(--line); border-radius: 2rem; }
+    .site-nav a, .contact-links a { padding-inline: .6rem; }
+    .site-header .wrap { min-height: 5.1rem; border-bottom: 1px solid var(--line); }
+    .brand { font: bold 1.3rem/1.2 var(--serif); text-decoration: none; }
+    .site-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 0 .2rem; }
+    .site-nav a { color: var(--muted); font-size: .95rem; font-weight: 625; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); padding: clamp(3rem, 6.7vw, 6.5rem) 0 clamp(3rem, 6vw, 5.6rem); align-items: center; }
+    .portrait { display: block; width: clamp(6rem, 11vw, 9rem); height: auto; margin-bottom: 1.25rem; border: 1px solid var(--line); border-radius: 1.25rem; }
+    .role, .company, .metric-label { font-size: .875rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .role, .company { color: var(--accent); }
+    h1 { font: 400 clamp(3.2rem, 6.15vw, 6.05rem)/.99 var(--serif); letter-spacing: -.061em; text-wrap: initial; margin: 1.1rem 0 1.45rem; }
+    .hero-copy > p:not(.role) { max-width: 41ch; color: var(--muted); font-size: clamp(1.07rem, 1.7vw, 1.28rem); }
+    .primary { display: inline-flex; min-height: 3rem; align-items: center; padding: .55rem 1.35rem; margin-top: 1.6rem; color: var(--white); background: var(--accent); border-radius: 2rem; font-weight: 720; }
+    .primary:hover { background: var(--accent-hover); }
+    .primary:focus-visible { outline-color: var(--accent); }
+    .data { background: var(--accent-surface); color: var(--accent); padding: clamp(1.25rem, 3.1vw, 2.7rem); border: 1px solid var(--chart-track); border-radius: 1.25rem; }
+    .data .big { display: block; margin: .4rem 0 .25rem; font: 400 clamp(4.1rem, 8vw, 7.5rem)/1 var(--serif); letter-spacing: -.07em; }
+    .data .measure { max-width: 36ch; font-size: clamp(1rem, 1.55vw, 1.16rem); font-weight: 650; }
+    .bar-chart { display: grid; gap: .7rem; margin-top: 1.5rem; }
+    .bar-row { display: grid; grid-template-columns: 6.8rem minmax(0, 1fr) 2.55rem; align-items: center; gap: .58rem; font-size: .93rem; }
+    .bar-row dt { color: var(--muted); }
+    .bar-row strong { text-align: right; font-variant-numeric: tabular-nums; }
+    .track { height: .62rem; background: var(--chart-track); }
+    .track span { display: block; height: 100%; background: var(--chart-baseline); }
+    .track .before { width: 100%; }
+    .track .after { width: 3.97%; background: var(--accent); }
+    .section { padding-block: clamp(2.8rem, 6vw, 5.3rem); border-top: 1px solid var(--line); }
+    h2 { font: 400 clamp(2.5rem, 4.65vw, 4rem)/1.05 var(--serif); letter-spacing: -.045em; margin-bottom: clamp(1.4rem, 3vw, 2.65rem); }
+    h3 { font: 400 clamp(1.75rem, 2.8vw, 2.55rem)/1.12 var(--serif); letter-spacing: -.035em; }
+    .cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    .case { padding: clamp(1.25rem, 3.25vw, 2.65rem); border-top: 4px solid var(--accent); background: var(--white); }
+    .case:first-child { border-color: var(--rust); }
+    .case:first-child .company { color: var(--rust); }
+    .case h3 { margin: .65rem 0 1.05rem; }
+    .case > p:not(.company) { color: var(--muted); max-width: 57ch; }
+    .result { border-top: 1px solid var(--line); margin: 1.65rem 0 1.2rem; padding-top: 1.1rem; }
+    .result dt { font: 400 clamp(2.25rem, 4.5vw, 4rem)/1 var(--serif); letter-spacing: -.052em; }
+    .result dd { margin-top: .55rem; line-height: 1.45; }
+    .experience-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2.5rem; }
+    .experience-list > div { padding-top: 1rem; border-top: 1px solid var(--line); }
+    .experience-list dt { font-weight: 750; font-size: 1.18rem; }
+    .experience-list dd { color: var(--muted); }
+    .footer { border-top: 1px solid var(--line); }
+    .footer .wrap { min-height: 5rem; padding-block: .7rem; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 0 .35rem; }
+    @media (max-width: 47rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .hero, .cases, .experience-list { grid-template-columns: minmax(0, 1fr); }
+      .site-header .wrap { padding-block: .25rem; }
+    }
+    @media (max-width: 26rem) {
+      .site-header .wrap { column-gap: .65rem; }
+      .hero { padding-top: 2.7rem; }
+      h1 { font-size: clamp(2.85rem, 12.7vw, 3.35rem); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="wrap">
+      <a class="brand" href="#top">Ghabriel Rodrigues</a>
+      <nav class="site-nav" aria-label="Portfolio">
+        <a href="#work">Case studies</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <img class="portrait" src="retrato-ghabriel.jpg" width="720" height="720" alt="Ghabriel Rodrigues wearing a charcoal jacket">
+        <p class="role">Software engineer · AI products</p>
+        <h1 id="headline">Building AI<br>for learning.</h1>
+        <p>I led AI course generation at Gupy and built tools to evaluate, moderate and improve AI systems at Varsity Tutors.</p>
+        <a class="primary" href="#work">Read the case studies</a>
+      </div>
+      <figure class="data" aria-labelledby="video-metric">
+        <figcaption id="video-metric">
+          <span class="metric-label">Varsity Tutors · Video analysis</span>
+          <span class="big">96%</span>
+          <p class="measure">Fewer logged model-call failures per 1,000 video-analysis job starts</p>
+        </figcaption>
+        <dl class="bar-chart">
+          <div class="bar-row"><dt>26 days before</dt><dd class="track" aria-hidden="true"><span class="before"></span></dd><dd><strong>80.6</strong></dd></div>
+          <div class="bar-row"><dt>3 days after</dt><dd class="track" aria-hidden="true"><span class="after"></span></dd><dd><strong>3.2</strong></dd></div>
+        </dl>
+      </figure>
+    </section>
+
+    <section class="section" id="work" tabindex="-1" aria-labelledby="work-heading">
+      <h2 id="work-heading">Case studies</h2>
+      <div class="cases">
+        <article class="case">
+          <p class="company">Gupy</p>
+          <h3>AI course generation for onboarding and training</h3>
+          <p>I wrote the technical proposal and led four engineers in partnership with Product and Design. I ran an A/B test to measure adoption of the generator.</p>
+          <dl class="result"><dt>70%</dt><dd>Share of the EdTech product’s upsell revenue attributed to the generator, as reported in my résumé.</dd></dl>
+        </article>
+        <article class="case">
+          <p class="company">Varsity Tutors</p>
+          <h3>Interactive AI tutoring for K–12 students</h3>
+          <p>I built lessons in which the tutor selects materials, shows its work on a shared whiteboard, and adapts to student answers. I added evaluations to check which tools the tutor chooses and what inputs it sends.</p>
+          <dl class="result"><dt>$1,500/day</dt><dd>Estimated database replication cost I helped eliminate by moving the tutors service from replicated copies to direct reads.</dd></dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="experience" tabindex="-1" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Experience</h2>
+      <dl class="experience-list">
+        <div><dt>Varsity Tutors</dt><dd>Senior Software Engineer · 2026–present</dd></div>
+        <div><dt>Gupy</dt><dd>Staff Software Engineer · 2025–2026</dd><dd>Software Engineer III and Tech Lead · 2021–2025</dd></div>
+        <div><dt>Freshworks Studio</dt><dd>Senior Software Engineer · 2020–2021</dd></div>
+        <div><dt>Intrapoint</dt><dd>Senior Software Engineer and Tech Lead · 2012–2019</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact" tabindex="-1">
+    <div class="wrap">
+      <p><strong>Ghabriel Rodrigues</strong> · Fortaleza, Brazil</p>
+      <nav class="contact-links" aria-label="Contact links"><a href="https://github.com/ghabriel-rodrigues">GitHub</a><a href="https://www.linkedin.com/in/ghabriel-rodrigues/">LinkedIn</a></nav>
+    </div>
+  </footer>
+
+</body>
+</html>
